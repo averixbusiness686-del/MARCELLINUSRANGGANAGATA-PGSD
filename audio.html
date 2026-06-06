@@ -1,0 +1,146 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Audio Pembelajaran - Bahasa Indonesia Kelas 5 SD</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="bg-pattern"></div>
+
+  <header>
+    <nav>
+      <div class="nav-inner">
+        <a href="index.html" class="nav-brand">
+          BI Kelas 5
+          <span>Audio Pembelajaran</span>
+        </a>
+        <button id="menuToggle" class="menu-toggle" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+        <ul id="navLinks" class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="video.html">Video</a></li>
+          <li><a href="materi.html">Materi</a></li>
+          <li><a href="audio.html" class="active">Audio</a></li>
+          <li><a href="evaluasi.html">Evaluasi</a></li>
+          <li><a href="referensi.html">Referensi</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2 class="section-title fade-up">
+        Audio <span class="gold">Pembelajaran</span>
+      </h2>
+      <p style="text-align:center;opacity:.75;margin-bottom:2rem;max-width:700px;margin-left:auto;margin-right:auto;" class="fade-up">
+        Dengarkan audio pembelajaran Bahasa Indonesia kelas 5 di mana pun dan kapan pun.
+      </p>
+
+      <div class="audio-list">
+        <div class="audio-card fade-up">
+          <button class="audio-play">▶</button>
+          <div class="audio-meta">
+            <div class="audio-title">Pelajari Teks Deskripsi</div>
+            <div class="audio-dur">Audio Pembelajaran · 5 menit</div>
+          </div>
+        </div>
+        <audio controls controlsList="nodownload" style="grid-column:1/-1;">
+          <source src="assets/audio/audio1.mp3" type="audio/mpeg">
+          Browser tidak mendukung audio.
+        </audio>
+
+        <div class="audio-card fade-up">
+          <button class="audio-play">▶</button>
+          <div class="audio-meta">
+            <div class="audio-title">Mengenal Teks Narasi</div>
+            <div class="audio-dur">Audio Pembelajaran · 7 menit</div>
+          </div>
+        </div>
+        <audio controls controlsList="nodownload" style="grid-column:1/-1;">
+          <source src="assets/audio/audio2.mp3" type="audio/mpeg">
+          Browser tidak mendukung audio.
+        </audio>
+
+        <div class="audio-card fade-up">
+          <button class="audio-play">▶</button>
+          <div class="audio-meta">
+            <div class="audio-title">Puisi Anak Menyenangkan</div>
+            <div class="audio-dur">Audio Pembelajaran · 5 menit</div>
+          </div>
+        </div>
+        <audio controls controlsList="nodownload" style="grid-column:1/-1;">
+          <source src="assets/audio/audio3.mp3" type="audio/mpeg">
+          Browser tidak mendukung audio.
+        </audio>
+
+        <div class="audio-card fade-up">
+          <button class="audio-play">▶</button>
+          <div class="audio-meta">
+            <div class="audio-title">Pantun dan Syair Kreatif</div>
+            <div class="audio-dur">Audio Pembelajaran · 6 menit</div>
+          </div>
+        </div>
+        <audio controls controlsList="nodownload" style="grid-column:1/-1;">
+          <source src="assets/audio/audio4.mp3" type="audio/mpeg">
+          Browser tidak mendukung audio.
+        </audio>
+
+        <div class="audio-card fade-up">
+          <button class="audio-play">▶</button>
+          <div class="audio-meta">
+            <div class="audio-title">Membuat Iklan dan Poster</div>
+            <div class="audio-dur">Audio Pembelajaran · 8 menit</div>
+          </div>
+        </div>
+        <audio controls controlsList="nodownload" style="grid-column:1/-1;">
+          <source src="assets/audio/audio5.mp3" type="audio/mpeg">
+          Browser tidak mendukung audio.
+        </audio>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="gold">MEDIA PEMBELAJARAN<br />BAHASA INDONESIA KELAS 5 SD</div>
+    <div class="footer-sep">────────────────────</div>
+    <div class="gold">Guru Pembimbing</div>
+    Marcellinus Rangga N
+    <div class="footer-sep">────────────────────</div>
+    Copyright &copy; 2026 Media Pembelajaran Bahasa Indonesia Kelas 5 SD
+  </footer>
+
+  <script src="js/script.js"></script>
+  <script>
+    document.querySelectorAll(".audio-play").forEach(function(btn, i) {
+      btn.addEventListener("click", function() {
+        var audios = document.querySelectorAll("audio");
+        if (audios[i]) {
+          if (audios[i].paused) {
+            audios.forEach(function(a, idx) { if (idx !== i) { a.pause(); a.currentTime = 0; } });
+            audios[i].play();
+            btn.textContent = "⏸";
+          } else {
+            audios[i].pause();
+            btn.textContent = "▶";
+          }
+        }
+      });
+    });
+
+    document.querySelectorAll("audio").forEach(function(audio, i) {
+      audio.addEventListener("play", function() {
+        document.querySelectorAll(".audio-play").forEach(function(b, idx) {
+          b.textContent = idx === i ? "⏸" : "▶";
+        });
+      });
+      audio.addEventListener("pause", function() {
+        document.querySelectorAll(".audio-play")[i].textContent = "▶";
+      });
+    });
+  </script>
+</body>
+</html>
